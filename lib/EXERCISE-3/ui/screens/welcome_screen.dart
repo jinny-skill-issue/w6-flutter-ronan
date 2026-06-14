@@ -1,19 +1,9 @@
 import 'package:flutter/material.dart';
 
-class WelcomeScreen extends StatefulWidget {
-  bool welcome;
-  WelcomeScreen({super.key, required this.welcome});
+class WelcomeScreen extends StatelessWidget {
+  final VoidCallback isWelcome;
 
-  @override
-  State<WelcomeScreen> createState() => _WelcomeScreenState();
-}
-
-class _WelcomeScreenState extends State<WelcomeScreen> {
-  void isWelcome() {
-    setState(() {
-      widget.welcome = !widget.welcome;
-    });
-  }
+  const WelcomeScreen({super.key, required this.isWelcome});
 
   @override
   Widget build(BuildContext context) {

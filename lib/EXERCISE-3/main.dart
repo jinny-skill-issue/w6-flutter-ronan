@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-
-import 'ui/screens/welcome_screen.dart';
+import 'package:flutter_application_1/weatherApp/ui/temperatureScreen.dart';
+import 'package:flutter_application_1/weatherApp/ui/welcomeScreen.dart';
+import 'package:w6_practice/EXERCISE-3/ui/screens/temperature_screen.dart';
+import 'package:w6_practice/EXERCISE-3/ui/screens/welcome_screen.dart';
 
 class TemperatureApp extends StatefulWidget {
   const TemperatureApp({super.key});
@@ -12,7 +14,13 @@ class TemperatureApp extends StatefulWidget {
 }
 
 class _TemperatureAppState extends State<TemperatureApp> {
-  bool welcome = false;
+  bool isWelcome = true;
+
+  void welcomeState() {
+    setState(() {
+      isWelcome = !isWelcome;
+    });
+  }
 
   @override
   Widget build(context) {
@@ -26,7 +34,9 @@ class _TemperatureAppState extends State<TemperatureApp> {
               end: Alignment.bottomRight,
             ),
           ),
-          child: WelcomeScreen(welcome),
+          child: isWelcome
+              ? WelcomeScreen(isWelcome: welcomeState)
+              : TemperatureScreen(),
         ),
       ),
     );
